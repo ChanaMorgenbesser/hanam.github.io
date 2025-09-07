@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building a Dynamic Build System in C++ - My Developer Blog</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>My Developer Journey</h1>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#posts">Posts</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article class="post-detail">
+            <h1>Building a Dynamic Build System in C++</h1>
+            <p class="date">September 7, 2025</p>
+            
+            <h2>The Challenge</h2>
+            <p>I wanted to create a build system similar to Make, but with modern features like automatic file discovery and variable substitution. The goal was to build a tool that could work without configuration files and adapt to project structure automatically.</p>
+
+            <h2>Design Evolution</h2>
+            <p>The project evolved through several iterations:</p>
+            
+            <h3>1. Basic Parser</h3>
+            <p>Started with a simple parser that could read Makefile-like syntax:</p>
+            <pre><code>target: dependency1 dependency2
+    command to build target</code></pre>
+
+            <h3>2. Dependency Resolution</h3>
+            <p>Added logic to determine build order based on dependencies and file timestamps. This ensures that targets are built in the correct order and only when necessary.</p>
+
+            <h3>3. Dynamic Features</h3>
+            <p>The breakthrough came when I added dynamic capabilities:</p>
+            <ul>
+                <li><strong>Auto-discovery:</strong> Scans directory for .cpp and .c files</li>
+                <li><strong>Variable substitution:</strong> ${CXX}, ${CFLAGS} for flexible configuration</li>
+                <li><strong>Smart defaults:</strong> Works without any configuration file</li>
+                <li><strong>Auto-generation:</strong> Can create Buildit files from discovered sources</li>
+            </ul>
+
+            <h2>Key Technical Insights</h2>
+            
+            <h3>Timestamp-based Building</h3>
+            <p>Using std::filesystem::last_write_time() to implement incremental builds:</p>
+            <pre><code>bool needsRebuild(const std::string& target) {
+    if (!std::filesystem::exists(target)) return true;
+    
+    auto targetTime = std::filesystem::last_write_time(target);
+    for (const auto& dep : dependencies) {
+        if (std::filesystem::last_write_time(dep) > targetTime) 
+            return true;
+    }
+    return false;
+}</code></pre>
+
+            <h3>Variable Expansion</h3>
+            <p>Simple but effective variable substitution system that supports both ${VAR} and $VAR formats.</p>
+
+            <h2>Results</h2>
+            <p>The final system can:</p>
+            <ul>
+                <li>Work completely without configuration (discovers files automatically)</li>
+                <li>Generate Buildit files for existing projects</li>
+                <li>Handle complex dependency chains</li>
+                <li>Provide rich command-line interface</li>
+                <li>Scale to larger projects</li>
+            </ul>
+
+            <h2>What I Learned</h2>
+            <p>This project taught me about:</p>
+            <ul>
+                <li>Build system design principles</li>
+                <li>File system operations in modern C++</li>
+                <li>Command-line tool user experience</li>
+                <li>The importance of progressive enhancement</li>
+            </ul>
+
+            <p><a href="../index.html" class="read-more">← Back to Home</a></p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My Developer Blog. Built with ❤️ and GitHub Pages</p>
+    </footer>
+</body>
+</html>
